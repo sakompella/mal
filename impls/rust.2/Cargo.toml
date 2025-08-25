@@ -1,0 +1,14 @@
+[package]
+name = "rust-mal-2"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+color-eyre = "0.6"
+
+[lints.clippy]
+pedantic = "forbid"
+
+[[bin]]
+name = "step0_repl"
+path = "step0_repl.rs"
