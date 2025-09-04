@@ -5,10 +5,16 @@ edition = "2024"
 
 [dependencies]
 color-eyre = "0.6"
+thiserror = "2"
+regex = "1"
 
 [lints.clippy]
-pedantic = "forbid"
+pedantic = "deny"
 
 [[bin]]
 name = "step0_repl"
 path = "step0_repl.rs"
+
+[[bin]]
+name = "step1_read_print"
+path = "step1_read_print.rs"
