@@ -1,10 +1,13 @@
 use std::io::{Stdin, StdoutLock, Write};
 use color_eyre::Result;
+use rustyline::{DefaultEditor, Editor};
+use rustyline::history::DefaultHistory;
 
 fn main() -> Result<()> {
-    let (mut stdin, mut stdout) = setup();
+    color_eyre::install()?;
+    let mut rustyline = DefaultEditor::new()?;
     loop {
-        rep(&mut stdin, &mut stdout)?;
+        rep(&mut rustyline)?;
     }
 }
 
@@ -14,7 +17,12 @@ fn setup() -> (Stdin, StdoutLock<'static>) {
     (stdin, stdout)
 }
 
-fn read(stdin: &mut Stdin, stdout: &mut StdoutLock) -> Result<String> {
+fn read(rustyline: &mut Editor<(), DefaultHistory>) -> Result<String> {
+    let line = rustyline.readline("user> ");
+    match line {
+        Ok(line) => {}
+        Err(e) => {}
+    }
     stdout.write_all(b"user> ")?;
     stdout.flush()?;
 
@@ -27,13 +35,13 @@ fn eval(input: &str) -> String {
     input.to_string()
 }
 
-fn print(input: &str, stdout: &mut StdoutLock) -> Result<()> {
+fn print(input: &str, stdout: &mut Editor<(), DefaultHistory>) -> Result<()> {
     stdout.write_all((input.to_string() + "\n").as_bytes())?;
     stdout.flush()?;
     Ok(())
 }
 
-fn rep(stdin: &mut Stdin, stdout: &mut StdoutLock) -> Result<()> {
-    print(eval(read(stdin, stdout)?.as_str()).as_str(), stdout)?;
+fn rep(rustyline: &mut Editor<(), DefaultHistory>) -> Result<()> {
+    print(eval(read(rustyline)?.as_str()).as_str(), rustyline)?;
     Ok(())
 }
